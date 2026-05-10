@@ -13,6 +13,8 @@ namespace JsonPlaceholderTests.Tests;
 public class PostsTests : BaseTest
 {
     [Test]
+    [Category("Regression")]
+    [Category("Smoke")]
     [AllureSubSuite("GET /posts")]
     [AllureSeverity(SeverityLevel.normal)]
     public async Task GetPosts_Should_Return_200_And_100_Posts()
@@ -31,6 +33,7 @@ public class PostsTests : BaseTest
     }
 
     [Test]
+    [Category("Regression")]
     [AllureSubSuite("GET /posts/{id}")]
     [AllureSeverity(SeverityLevel.normal)]
     public async Task GetPostById_Should_Return_Specific_Post_When_Id_Exists()
@@ -49,6 +52,8 @@ public class PostsTests : BaseTest
     }
 
     [Test]
+    [Category("Regression")]
+    [Category("Negative")]
     [AllureSubSuite("GET /posts/{id}")]
     [AllureSeverity(SeverityLevel.critical)]
     public async Task GetPostById_Should_Return_404_When_Id_Does_Not_Exist()
@@ -60,6 +65,7 @@ public class PostsTests : BaseTest
     }
 
     [Test]
+    [Category("Regression")]
     [AllureSubSuite("POST /posts")]
     [AllureSeverity(SeverityLevel.critical)]
     public async Task CreatePost_Should_Return_201_And_Echo_Submitted_Data()
@@ -80,6 +86,8 @@ public class PostsTests : BaseTest
     }
 
     [Test]
+    [Category("Regression")]
+    [Category("Smoke")]
     [AllureSubSuite("PUT /posts/{id}")]
     [AllureSeverity(SeverityLevel.critical)]
     public async Task UpdatePost_Should_Return_Updated_Data()
@@ -111,6 +119,7 @@ public class PostsTests : BaseTest
     }
 
     [Test]
+    [Category("Regression")]
     [AllureSubSuite("DELETE /posts/{id}")]
     [AllureSeverity(SeverityLevel.normal)]    
     public async Task GetPosts_Should_Conform_To_Post_Response_Schema()
